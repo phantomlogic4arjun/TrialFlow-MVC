@@ -1,0 +1,131 @@
+
+@model TrialFlow.Enrollment.Subject.Entities.Subject
+@using TrialFlow.Enrollment.Subject.Entities
+@using TrialFlow.Enrollment.Screening.Entities
+@using TrialFlow.Enrollment.InformedConsent.Entities
+
+@{
+    ViewData["Title"] = "Subject Details";
+
+    var demographics =
+        ViewBag.Demographics as SubjectDemographics;
+
+    var screening =
+        ViewBag.Screening as Screening;
+
+    var consent =
+        ViewBag.Consent as InformedConsent;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Subject Details</h1>
+        <p class="text-muted mb-0">
+            Subject Number: <strong>@Model.SubjectNumber</strong>
+        </p>
+    </div>
+
+    <a asp-controller="Subjects"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Back to Subjects
+    </a>
+</div>
+
+<div class="row g-4">
+
+    <!-- Subject Information -->
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                Subject Information
+            </div>
+
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Subject Number</dt>
+                    <dd class="col-sm-7">@Model.SubjectNumber</dd>
+
+                    <dt class="col-sm-5">Status</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge bg-success">
+                            @Model.Status
+                        </span>
+                    </dd>
+
+                    <dt class="col-sm-5">Created Date</dt>
+                    <dd class="col-sm-7">
+                        @Model.CreatedDateUtc.ToString("MMMM dd, yyyy")
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demographics -->
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                Demographics
+            </div>
+
+            <div class="card-body">
+                @if (demographics is not null)
+                {
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">Date of Birth</dt>
+                        <dd class="col-sm-7">
+                            @demographics.DateOfBirth.ToString("MMMM dd, yyyy")
+                        </dd>
+
+                        <dt class="col-sm-5">Gender</dt>
+                        <dd class="col-sm-7">
+                            @demographics.Gender
+                        </dd>
+                    </dl>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">
+                        No demographic information available.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Screening and Consent -->
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header">
+                Screening &amp; Consent
+            </div>
+
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Screening Date</dt>
+                    <dd class="col-sm-7">
+                        @(screening is not null
+                            ? screening.ScreeningDateUtc.ToString("MMMM dd, yyyy")
+                            : "Not available")
+                    </dd>
+
+                    <dt class="col-sm-5">Consent Date</dt>
+                    <dd class="col-sm-7">
+                        @(consent is not null
+                            ? consent.InformedConsentDateLocal.ToString("MMMM dd, yyyy")
+                            : "Not available")
+                    </dd>
+
+                    <dt class="col-sm-5">Recorded On</dt>
+                    <dd class="col-sm-7">
+                        @(consent is not null
+                            ? consent.SystemTransactionDateUTC.ToString("MMMM dd, yyyy HH:mm 'UTC'")
+                            : "Not available")
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+</div>

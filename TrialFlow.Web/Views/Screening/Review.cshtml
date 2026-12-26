@@ -1,0 +1,58 @@
+
+@model TrialFlow.Web.Models.Screening.ScreenSubject
+
+@{
+    ViewData["Title"] = "Review Registration";
+}
+
+<h1>Review Subject Registration</h1>
+
+<p class="text-muted">
+    Please review the information below before confirming registration.
+</p>
+
+<div class="card">
+    <div class="card-header">
+        Subject Information
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Date of Birth</dt>
+            <dd class="col-sm-8">@Model.DateOfBirth.ToString("MMMM dd, yyyy")</dd>
+
+            <dt class="col-sm-4">Gender</dt>
+            <dd class="col-sm-8">@Model.Gender</dd>
+
+            <dt class="col-sm-4">Screening Date</dt>
+            <dd class="col-sm-8">@Model.ScreeningDate.ToString("MMMM dd, yyyy")</dd>
+
+            <dt class="col-sm-4">Informed Consent Date</dt>
+            <dd class="col-sm-8">@Model.InformedConsentDateLocal.ToString("MMMM dd, yyyy")</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-4 d-flex gap-2">
+    <form asp-controller="Screening" asp-action="Edit" method="post">
+        <input type="hidden" asp-for="DateOfBirth" />
+        <input type="hidden" asp-for="Gender" />
+        <input type="hidden" asp-for="ScreeningDate" />
+        <input type="hidden" asp-for="InformedConsentDateLocal" />
+
+        <button type="submit" class="btn btn-outline-secondary">
+            Back
+        </button>
+    </form>
+
+    <form asp-controller="Screening" asp-action="Register" method="post">
+        <input type="hidden" asp-for="DateOfBirth" />
+        <input type="hidden" asp-for="Gender" />
+        <input type="hidden" asp-for="ScreeningDate" />
+        <input type="hidden" asp-for="InformedConsentDateLocal" />
+
+        <button type="submit" class="btn btn-primary">
+            Confirm Registration
+        </button>
+    </form>
+</div>

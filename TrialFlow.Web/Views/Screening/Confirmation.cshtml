@@ -1,0 +1,45 @@
+@model TrialFlow.Web.Models.Screening.Confirmation
+
+@{
+    ViewData["Title"] = "Registration Confirmation";
+}
+
+<div class="text-center mb-4">
+    <h1 class="text-success">Registration Confirmed</h1>
+    <p class="lead">
+        The subject has been successfully registered and screened.
+    </p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        Registered Subject Information
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Subject Number</dt>
+            <dd class="col-sm-8 fw-bold">@Model.SubjectNumber</dd>
+
+            <dt class="col-sm-4">Date of Birth</dt>
+            <dd class="col-sm-8">@Model.DateOfBirth.ToString("MMMM dd, yyyy")</dd>
+
+            <dt class="col-sm-4">Gender</dt>
+            <dd class="col-sm-8">@Model.Gender</dd>
+
+            <dt class="col-sm-4">Screening Date</dt>
+            <dd class="col-sm-8">@Model.ScreeningDate.ToString("MMMM dd, yyyy")</dd>
+
+            <dt class="col-sm-4">Informed Consent Date</dt>
+            <dd class="col-sm-8">@Model.InformedConsentDateLocal.ToString("MMMM dd, yyyy")</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-4 d-flex gap-2">
+    <a asp-controller="Home" asp-action="Index"
+       class="btn btn-outline-secondary">Home</a>
+
+    <a asp-controller="Subjects" asp-action="Index"
+       class="btn btn-primary">Subjects</a>
+</div>

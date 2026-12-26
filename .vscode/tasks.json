@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start TrialFlow",
+      "dependsOn": [
+        "Start Enrollment Endpoint",
+        "Start TrialFlow Web"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Start Enrollment Endpoint",
+      "type": "shell",
+      "command": "dotnet run --project TrialFlow.Enrollment.Endpoint",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start TrialFlow Web",
+      "type": "shell",
+      "command": "dotnet run --project TrialFlow.Web",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

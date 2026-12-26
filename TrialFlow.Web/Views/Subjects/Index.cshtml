@@ -1,0 +1,70 @@
+@model IEnumerable<TrialFlow.Enrollment.Subject.Entities.Subject>
+
+@{
+    ViewData["Title"] = "Subjects";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Subjects</h1>
+        <p class="text-muted mb-0">
+            View and manage subjects who have completed screening.
+        </p>
+    </div>
+
+    <a asp-controller="Screening"
+       asp-action="Index"
+       class="btn btn-primary">
+        Screen New Subject
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No screened subjects have been registered yet.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Subject Number</th>
+                        <th>Status</th>
+                        <th>Registered On</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var subject in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                @subject.SubjectNumber
+                            </td>
+                            <td>
+                                <span class="badge bg-success">
+                                    @subject.Status
+                                </span>
+                            </td>
+                            <td>
+                                @subject.CreatedDateUtc.ToString("MMM dd, yyyy")
+                            </td>
+                            <td class="text-end">
+                                <a asp-controller="Subjects"
+                                   asp-action="Details"
+                                   asp-route-id="@subject.SubjectId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

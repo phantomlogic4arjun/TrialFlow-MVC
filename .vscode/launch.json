@@ -1,0 +1,28 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "TrialFlow Enrollment Endpoint",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/TrialFlow.Enrollment.Endpoint/TrialFlow.Enrollment.Endpoint.csproj"
+        },
+        {
+            "name": "TrialFlow Web",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/TrialFlow.Web/TrialFlow.Web.csproj"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Start TrialFlow (Debug)",
+            "configurations": [
+                "TrialFlow Enrollment Endpoint",
+                "TrialFlow Web"
+            ],
+            "stopAll": true
+        }
+    ]
+}

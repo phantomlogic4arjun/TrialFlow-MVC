@@ -1,0 +1,43 @@
+@model TrialFlow.Web.Models.Screening.ScreenSubject
+
+@{
+    ViewData["Title"] = "Screen New Subject";
+}
+
+<h1>Screen New Subject</h1>
+
+<form asp-controller="Screening" asp-action="Submit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="DateOfBirth" class="form-label"></label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Gender" class="form-label"></label>
+        <select asp-for="Gender"
+                asp-items="Html.GetEnumSelectList<TrialFlow.Enrollment.Subject.Entities.Gender>()"
+                class="form-select">
+            <option value="">Select gender</option>
+        </select>
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ScreeningDate" class="form-label"></label>
+        <input asp-for="ScreeningDate" type="date" class="form-control" />
+        <span asp-validation-for="ScreeningDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="InformedConsentDateLocal" class="form-label"></label>
+        <input asp-for="InformedConsentDateLocal"
+               type="date"
+               class="form-control" />
+        <span asp-validation-for="InformedConsentDateLocal" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>

@@ -1,0 +1,142 @@
+
+@model Guid
+
+@{
+    ViewData["Title"] = "Processing Registration";
+}
+
+<div class="text-center mt-5">
+    <h1>Processing Subject Registration</h1>
+
+    <p class="lead mt-3">
+        Your registration has been submitted.
+        We are processing the screening. Please wait.
+    </p>
+
+    <div id="processing-spinner"
+         class="spinner-border text-primary mt-3"
+         role="status">
+        <span class="visually-hidden">Processing...</span>
+    </div>
+
+    <p id="processing-status" class="text-muted mt-4">
+        Waiting for the Enrollment system...
+    </p>
+
+    <div id="rejection-details"
+         class="alert alert-danger mt-4"
+         style="display:none">
+        <h5>Registration Rejected</h5>
+        <p id="rejection-reason"></p>
+        <p id="rejection-code" class="small"></p>
+        <a asp-controller="Screening"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Return to Screening
+        </a>
+    </div>
+
+    <div id="timeout-details"
+         class="alert alert-warning mt-4"
+         style="display:none">
+        <h5>Processing is taking longer than expected</h5>
+        <p>
+            We haven't received a final outcome yet.
+            Your request may still be processing.
+        </p>
+        <p>Please check the Subjects page later before submitting again.</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const statusUrl =
+            '@Url.Action("Status", "Screening", new { requestId = Model })';
+
+        const confirmationUrl =
+            '@Url.Action("Confirmation", "Screening", new { requestId = Model })';
+
+        const statusElement =
+            document.getElementById("processing-status");
+
+        const spinner =
+            document.getElementById("processing-spinner");
+
+        const rejectionDetails =
+            document.getElementById("rejection-details");
+
+        const timeoutDetails =
+            document.getElementById("timeout-details");
+
+        const startTime = Date.now();
+        const timeoutMilliseconds = 120000;
+        const pollingInterval = 2000;
+
+        async function checkStatus() {
+            if (Date.now() - startTime >= timeoutMilliseconds) {
+                showTimeout();
+                return;
+            }
+
+            try {
+                const response = await fetch(statusUrl, {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Status lookup failed.");
+                }
+
+                const result = await response.json();
+
+                if (result.status === "Completed") {
+                    window.location.href = confirmationUrl;
+                    return;
+                }
+
+                if (result.status === "Rejected") {
+                    showRejection(result);
+                    return;
+                }
+
+                if (result.status === "Pending") {
+                    statusElement.textContent =
+                        "Your screening is being processed...";
+                } else {
+                    statusElement.textContent =
+                        "Waiting for the Enrollment system...";
+                }
+            } catch (error) {
+                statusElement.textContent =
+                    "Unable to retrieve the status. Retrying...";
+            }
+
+            setTimeout(checkStatus, pollingInterval);
+        }
+
+        function showRejection(result) {
+            spinner.style.display = "none";
+            statusElement.style.display = "none";
+
+            document.getElementById("rejection-reason").textContent =
+                result.rejectionReason || "The request was rejected.";
+
+            document.getElementById("rejection-code").textContent =
+                result.rejectionCode
+                    ? "Code: " + result.rejectionCode
+                    : "";
+
+            rejectionDetails.style.display = "block";
+        }
+
+        function showTimeout() {
+            spinner.style.display = "none";
+            statusElement.textContent =
+                "No final outcome has been observed yet.";
+
+            timeoutDetails.style.display = "block";
+        }
+
+        checkStatus();
+    </script>
+}

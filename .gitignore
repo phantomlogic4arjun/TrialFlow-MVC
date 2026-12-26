@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local development secrets
+TrialFlow.Web/appsettings.Development.json
+TrialFlow.Enrollment.Endpoint/appsettings.Development.json
+EOF
